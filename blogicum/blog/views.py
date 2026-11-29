@@ -8,11 +8,12 @@ POSTS_LIMIT = 5
 
 
 def get_published_posts():
-    """Возвращает посты с заполненными связями, отсортированные
-       от новых к старым (сортировка задана в Meta модели Post).
+    """Возвращает посты с заполненными связями.
+
+    Сортировка — от новых к старым (задана в Meta модели Post).
     """
     return Post.objects.select_related(
-        'category', 'location', 'author'
+        'category', 'location', 'author',
     ).filter(
         is_published=True,
         category__is_published=True,
