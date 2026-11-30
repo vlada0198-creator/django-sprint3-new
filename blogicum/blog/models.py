@@ -4,6 +4,7 @@ from django.db import models
 User = get_user_model()
 
 MAX_LENGTH_TITLE = 256
+MAX_LENGTH_NAME = MAX_LENGTH_TITLE
 
 
 class PublicationModel(models.Model):
@@ -46,7 +47,7 @@ class Category(PublicationModel):
 
 class Location(PublicationModel):
     name = models.CharField(
-        max_length=MAX_LENGTH_TITLE,
+        max_length=MAX_LENGTH_NAME,
         verbose_name='Название места',
     )
 
